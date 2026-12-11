@@ -78,12 +78,8 @@ struct unapp_item {
   }
 
   int operator()(int, std::string &s) const {
-    s.clear();
-    unsigned char c = 0;
-
-    for (in.read((char *)&c, 1); c != '\0'; in.read((char *)&c, 1)) {
-      s.push_back(c);
-    }
+    // strings are null-terminated, see extract_kv.
+    std::getline(in, s, '\0');
 
     return 0;
   }
