@@ -84,6 +84,16 @@ struct unapp_item {
     return 0;
   }
 
+  int operator()(int, ewkb &g) const {
+    uint32_t size = 0;
+    operator()(0, size);
+    g.bytes.resize(size);
+    if (size > 0) {
+      in.read(&g.bytes[0], size);
+    }
+    return 0;
+  }
+
   int operator()(int, bt::ptime &t) const {
     uint32_t dt;
     operator()(0, dt);
@@ -165,3 +175,6 @@ template void insert_kv<way_node>(way_node &, const slice_t &, const slice_t &);
 template void insert_kv<relation>(relation &, const slice_t &, const slice_t &);
 template void insert_kv<relation_member>(relation_member &, const slice_t &, const slice_t &);
 template void insert_kv<changeset_comment>(changeset_comment &, const slice_t &, const slice_t &);
+template void insert_kv<gpx_file>(gpx_file &, const slice_t &, const slice_t &);
+template void insert_kv<gpx_track>(gpx_track &, const slice_t &, const slice_t &);
+template void insert_kv<gpx_file_tag>(gpx_file_tag &, const slice_t &, const slice_t &);

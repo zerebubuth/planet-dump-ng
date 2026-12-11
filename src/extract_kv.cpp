@@ -90,6 +90,16 @@ struct app_item {
     return 0;
   }
   
+  // binary data can have null bytes, so it is saved with its length.
+  int operator()(int, const ewkb &g) const {
+    if (g.bytes.size() > size_t(std::numeric_limits<uint32_t>::max())) {
+      BOOST_THROW_EXCEPTION(std::runtime_error("Geometry is too long."));
+    }
+    operator()(0, uint32_t(g.bytes.size()));
+    out.write(g.bytes.data(), g.bytes.size());
+    return 0;
+  }
+
   int operator()(int, const bt::ptime &t) const {
     if (t < time_epoch) {
       BOOST_THROW_EXCEPTION(std::runtime_error("Time is before epoch."));
@@ -176,3 +186,6 @@ template struct extract_kv<way_node>;
 template struct extract_kv<relation>;
 template struct extract_kv<relation_member>;
 template struct extract_kv<changeset_comment>;
+template struct extract_kv<gpx_file>;
+template struct extract_kv<gpx_track>;
+template struct extract_kv<gpx_file_tag>;
