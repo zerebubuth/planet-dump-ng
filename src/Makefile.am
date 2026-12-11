@@ -19,4 +19,5 @@ ___planet_dump_ng_SOURCES=\
 	planet-dump.cpp \
 	time_epoch.cpp \
 	types.cpp \
+	writer_common.cpp \
 	xml_writer.cpp
