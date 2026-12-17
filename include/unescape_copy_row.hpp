@@ -126,6 +126,24 @@ private:
       v.assign(str.first, str.second);
     }
 
+    // hex text to bytes. a value that is not hex is left empty, and the
+    // writer skips the trace.
+    void operator()(ewkb &g) const {
+      std::pair<char *, size_t> str = *itr++;
+      const size_t size = str.second / 2;
+      g.bytes.resize(size);
+      try {
+        if (str.second % 2 != 0) {
+          BOOST_THROW_EXCEPTION(std::runtime_error("Odd length of hex geometry."));
+        }
+        for (size_t i = 0; i < size; ++i) {
+          g.bytes[i] = char(hex2digit(str.first[2 * i]) * 16 + hex2digit(str.first[2 * i + 1]));
+        }
+      } catch (const std::exception &) {
+        g.bytes.clear();
+      }
+    }
+
     void operator()(boost::posix_time::ptime &t) const {
       std::pair<char *, size_t> str = *itr++;
       unescape(str);

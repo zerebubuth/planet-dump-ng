@@ -78,13 +78,19 @@ struct unapp_item {
   }
 
   int operator()(int, std::string &s) const {
-    s.clear();
-    unsigned char c = 0;
+    // strings are null-terminated, see extract_kv.
+    std::getline(in, s, '\0');
 
-    for (in.read((char *)&c, 1); c != '\0'; in.read((char *)&c, 1)) {
-      s.push_back(c);
+    return 0;
+  }
+
+  int operator()(int, ewkb &g) const {
+    uint32_t size = 0;
+    operator()(0, size);
+    g.bytes.resize(size);
+    if (size > 0) {
+      in.read(&g.bytes[0], size);
     }
-
     return 0;
   }
 
@@ -169,3 +175,6 @@ template void insert_kv<way_node>(way_node &, const slice_t &, const slice_t &);
 template void insert_kv<relation>(relation &, const slice_t &, const slice_t &);
 template void insert_kv<relation_member>(relation_member &, const slice_t &, const slice_t &);
 template void insert_kv<changeset_comment>(changeset_comment &, const slice_t &, const slice_t &);
+template void insert_kv<gpx_file>(gpx_file &, const slice_t &, const slice_t &);
+template void insert_kv<gpx_track>(gpx_track &, const slice_t &, const slice_t &);
+template void insert_kv<gpx_file_tag>(gpx_file_tag &, const slice_t &, const slice_t &);

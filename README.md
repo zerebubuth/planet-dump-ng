@@ -39,6 +39,12 @@ After that, it should just be a matter of running:
     ./configure
     make
 
+To run the tests:
+
+    make check
+
+The tests need "pg_restore" version 16 or newer.
+
 If you run into any issues with this, please file a bug on the github
 issues page for this project, giving as much detail as you can about
 the error and the environment it occurred in.
